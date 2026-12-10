@@ -1,5 +1,14 @@
 import { createApp } from 'vue'
+import { createPinia } from 'pinia'
 import './style.css'
 import App from './App.vue'
 
-createApp(App).mount('#app')
+// createApp(App).mount('#app')
+
+
+const app = createApp(App)
+
+// 啟用 Pinia
+app.use(createPinia())
+
+app.mount('#app')
