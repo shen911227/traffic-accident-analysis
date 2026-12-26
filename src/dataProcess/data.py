@@ -3,18 +3,12 @@ import csv
 from pathlib import Path
 import json
 
-# ==========================================
-# 1. 設定檔案路徑
-# ==========================================
 
 BASE_DIR = Path(__file__).parent
 
 CSV_FILE = BASE_DIR / "data" / "114年度直轄市及縣(市)總預算彙編(excel) - 政事別-經資.csv"
 POPULATION_FILE = BASE_DIR / "data" / "鄉鎮戶數及人口數-114年1月.csv"
 
-# ==========================================
-# 2. 22 個縣市
-# ==========================================
 
 cities = [
     "臺北市", "新北市", "桃園市", "臺中市",
@@ -26,9 +20,6 @@ cities = [
 ]
 
 
-# ==========================================
-# 3. 數字轉換
-# ==========================================
 
 def parse_amount(value):
 
@@ -38,11 +29,6 @@ def parse_amount(value):
         return 0
 
     return int(value)
-
-
-# ==========================================
-# 4. 建立資料結構
-# ==========================================
 
 result = {}
 
@@ -56,9 +42,6 @@ for city in cities:
     }
 
 
-# ==========================================
-# 5. 讀取 CSV
-# ==========================================
 
 for encoding in ["utf-8-sig", "cp950", "big5"]:
 
@@ -81,9 +64,6 @@ print("經資門標記：", rows[6][0])
 print("新北市警政支出：", rows[9][6])
 
 
-# ==========================================
-# 6. 擷取四個區塊的資料
-# ==========================================
 
 seen_police = set()
 seen_economy = set()
@@ -94,14 +74,12 @@ for row in rows:
     if len(row) < 27:
         continue
 
-    # 第一個區塊：警政支出
     city = row[0].strip()
 
     if city in result and city not in seen_police:
         result[city]["警政支出"] = parse_amount(row[6])
         seen_police.add(city)
 
-    # 第二個區塊：經濟發展、交通支出
     city = row[10].strip()
 
     if city in result and city not in seen_economy:
@@ -109,17 +87,12 @@ for row in rows:
         result[city]["交通支出"] = parse_amount(row[16])
         seen_economy.add(city)
 
-    # 第三個區塊：環境保護支出
     city = row[20].strip()
 
     if city in result and city not in seen_environment:
         result[city]["環境保護支出"] = parse_amount(row[26])
         seen_environment.add(city)
 
-
-# ==========================================
-# 7. 讀取各縣市人口數
-# ==========================================
 
 population_data = {}
 
@@ -160,10 +133,6 @@ for city in cities:
         print(f"⚠️ 找不到 {city} 的人口資料")
 
 
-# ==========================================
-# 7. 輸出結果
-# ==========================================
-
 print("\n========== 114 年度各縣市預算 ==========")
 print("單位：新臺幣元\n")
 
@@ -191,17 +160,11 @@ for city in cities:
         f"{data['人口數']:>15,}"
     )
 
-# ==========================================
-# 8. 檢查資料筆數
-# ==========================================
+
 
 print("\n成功整理縣市數量：", len(result))
 
 
-
-# ==========================================
-# 9. 輸出 JSON，供 Vue 使用
-# ==========================================
 
 # 確認 22 個縣市資料都有擷取成功
 if not (
