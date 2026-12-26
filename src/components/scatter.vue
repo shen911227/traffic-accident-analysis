@@ -529,7 +529,7 @@ watch(
     <div class="chart-legend">
       <span>● 圓點大小代表人口數</span>
       <span>↔️ X 軸：各縣市人均預算（元／人）</span>
-      <span>↕️ Y 軸：交通事故發生率（件／人口數）</span>
+      <span>↕️ Y 軸：交通事故發生率（件／每十萬人）</span>
     </div>
   </div>
 </template>
