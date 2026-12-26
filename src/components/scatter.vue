@@ -347,7 +347,7 @@ function drawChart() {
   人口：${d3.format(',')(d.population)} 人
   事故數：${d3.format(',')(d.accidentCount)} 件
   人均預算：${d3.format(',.0f')(d.perCapitaBudget)} 元
-  每十萬人事故涉入人次：${d3.format(',.2f')(d.accidentRate)} 件`
+  每十萬人事故數：${d3.format(',.2f')(d.accidentRate)} 件`
     )
   
 
@@ -529,7 +529,7 @@ watch(
     <div class="chart-legend">
       <span>● 圓點大小代表人口數</span>
       <span>↔️ X 軸：各縣市人均預算（元／人）</span>
-      <span>↕️ Y 軸：事故涉入率（人次／每十萬人）</span>
+      <span>↕️ Y 軸：交通事故發生率（件／人口數）</span>
     </div>
   </div>
 </template>
