@@ -10,7 +10,7 @@
     <!-- 座標軸說明 -->
     <div class="axis-description">
     <span>📅 X 軸：月份（1 月～12 月）</span>
-    <span>📊 Y 軸：交通事故件數（件）</span>
+    <span>📊 Y 軸：交通事故涉入人次（人次）</span>
     </div>
 
     <!-- 縣市顏色圖例 -->
