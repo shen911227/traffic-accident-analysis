@@ -14,9 +14,6 @@ import {
 
 export const useTrafficStore = defineStore('traffic', () => {
 
-  // =================================
-  // 1. 原本的互動狀態
-  // =================================
 
   const selectedCity = ref('全部')
   const selectedCityCode = ref(null)
